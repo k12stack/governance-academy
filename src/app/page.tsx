@@ -68,9 +68,38 @@ export default async function Home() {
           In this build
         </h2>
         <p className="max-w-3xl">
-          This is the foundation release: personas, synthetic data and the requirement rules. The trustee record,
-          the learning platform and the director&apos;s view are added in the next releases.
+          Every screen in the brief is built on synthetic data: the trustee record and pathways, the board view and outside
+          credit, a learning platform whose finished courses post credit to the record, a Board Officer Institute cohort with
+          check-in, course authoring with approval, a live rule change, the director&apos;s view, how it connects, and what TASB
+          would own. The assistant is designed but switched off.
         </p>
+        <ul className="flex flex-wrap gap-x-4">
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/record">
+              Record
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/board">
+              Board
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/catalog">
+              Catalog
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/director">
+              Director
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/ownership">
+              What TASB would own
+            </Link>
+          </li>
+        </ul>
       </section>
     </div>
   );

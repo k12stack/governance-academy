@@ -2,7 +2,26 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // Every route in the app. Add new routes here so the banner, noindex and axe checks cover them.
-export const ROUTES = ["/", "/about"];
+export const ROUTES = [
+  "/",
+  "/about",
+  "/record",
+  "/record/history",
+  "/pathways",
+  "/rules",
+  "/board",
+  "/board/credit",
+  "/board/announcement",
+  "/catalog",
+  "/catalog/c-ai",
+  "/programs/boi",
+  "/verify",
+  "/author",
+  "/author/preview",
+  "/director",
+  "/connects",
+  "/ownership",
+];
 
 for (const route of ROUTES) {
   test.describe(`route ${route}`, () => {

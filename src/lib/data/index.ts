@@ -20,7 +20,8 @@ function supabase(): SupabaseClient | null {
   return client;
 }
 
-async function dataset(): Promise<DemoDataset> {
+/** The full demo dataset. Callers scope it with src/lib/access.ts before showing anything. */
+export async function loadDataset(): Promise<DemoDataset> {
   const db = supabase();
   if (!db) {
     memory ??= generateDataset();
@@ -71,7 +72,7 @@ export type PersonaContext =
 
 /** Resolves the persona to its record, scoped to what that persona may see. */
 export async function getPersonaContext(persona: Persona): Promise<PersonaContext> {
-  const data = await dataset();
+  const data = await loadDataset();
   if (persona.binding === "trustee") {
     const trustee = data.trustees.find((t) => t.id === persona.subjectId);
     if (!trustee) throw new Error(`Persona subject ${persona.subjectId} missing from dataset`);

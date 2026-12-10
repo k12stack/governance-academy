@@ -76,3 +76,6 @@ export const PERSONA_COOKIE = "ga_persona";
 export function getPersona(id: string | undefined): Persona {
   return PERSONAS.find((p) => p.id === id) ?? PERSONAS.find((p) => p.id === DEFAULT_PERSONA)!;
 }
+
+/** A persona label for use mid-sentence: "Instructional designer" becomes "instructional designer", "BDS director" stays. */
+export const inSentence = (label: string) => (/^[A-Z]{2}/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1));

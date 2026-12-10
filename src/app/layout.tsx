@@ -23,7 +23,16 @@ export const viewport: Viewport = {
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About this demo" },
+  { href: "/record", label: "Record" },
+  { href: "/board", label: "Board" },
+  { href: "/catalog", label: "Catalog" },
+  { href: "/programs/boi", label: "Programs" },
+  { href: "/rules", label: "Rules" },
+  { href: "/author", label: "Authoring" },
+  { href: "/director", label: "Director" },
+  { href: "/connects", label: "How it connects" },
+  { href: "/ownership", label: "What TASB would own" },
+  { href: "/about", label: "About" },
 ];
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,7 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-[0.85rem] text-ink-muted">(demo)</span>
             </Link>
             <nav aria-label="Main" className="order-3 w-full sm:order-none sm:w-auto">
-              <ul className="flex gap-4">
+              <ul className="flex flex-wrap gap-x-4">
                 {NAV.map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} className="inline-flex min-h-11 items-center">
@@ -55,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 ))}
               </ul>
             </nav>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
               <PersonaSwitcher current={persona} />
               <ThemeToggle />
             </div>
