@@ -76,8 +76,8 @@ describe("requirement rules", () => {
     }
   });
 
-  it("have unique codes", () => {
-    expect(new Set(RULES.map((r) => r.code)).size).toBe(RULES.length);
+  it("have unique code and version pairs", () => {
+    expect(new Set(RULES.map((r) => `${r.code}@${r.version}`)).size).toBe(RULES.length);
   });
 
   it("map every credit category used in the data to a rule", () => {
