@@ -12,6 +12,10 @@ export const ROUTES = [
   "/board",
   "/board/credit",
   "/board/announcement",
+  "/catalog",
+  "/catalog/c-ai",
+  "/programs/boi",
+  "/verify",
 ];
 
 for (const route of ROUTES) {

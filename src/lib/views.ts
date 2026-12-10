@@ -4,9 +4,12 @@ import { currentPersona } from "./persona-server";
 import { scopeFor, type Scope } from "./access";
 import { asLearningRecord, readAddedCredit, type AddedRecord } from "./added-credit";
 import { demoToday } from "./engine/dates";
+import { RULES } from "./seed/rules";
 import { evaluateTrustee, type TrusteeEvaluation } from "./engine/dataset";
 import type { DemoDataset, District, LearningRecord, Provider, Trustee } from "./types";
 import type { Persona } from "./personas";
+import { lmsRecords, readLms, type LmsState } from "./lms/state";
+import { COHORT } from "./lms/cohort";
 
 export type Context = {
   persona: Persona;
@@ -14,12 +17,15 @@ export type Context = {
   scope: Scope;
   today: number;
   added: AddedRecord[];
+  /** Records added in this browser: recordkeeper credit plus LMS completions and attendance. */
   addedRecords: LearningRecord[];
+  lms: LmsState;
 };
 
 export async function loadContext(): Promise<Context> {
-  const [persona, ds, added] = await Promise.all([currentPersona(), loadDataset(), readAddedCredit()]);
-  return { persona, ds, scope: scopeFor(persona, ds), today: demoToday(), added, addedRecords: added.map(asLearningRecord) };
+  const [persona, ds, added, lms] = await Promise.all([currentPersona(), loadDataset(), readAddedCredit(), readLms()]);
+  const addedRecords = [...added.map(asLearningRecord), ...lmsRecords(lms, [...COHORT.sessions])];
+  return { persona, ds, scope: scopeFor(persona, ds), today: demoToday(), added, addedRecords, lms };
 }
 
 export type RecordRow = LearningRecord & { providerName: string; providerNumber: string | null; day: number };
@@ -96,3 +102,8 @@ export const SOURCE_LABEL: Record<LearningRecord["sourceSystem"], string> = {
   tea_learn: "TEA Learn certificate",
   legacy_import: "Earlier record (imported)",
 };
+
+/** Plain name of what a credit category counts toward, e.g. "Cybersecurity". */
+export const CATEGORY_TITLE: Map<string, string> = new Map(
+  RULES.map((r) => [r.creditCategory, r.title.replace(/ \((initial|annual|first year)\)$/, "")]),
+);

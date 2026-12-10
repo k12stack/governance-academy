@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { CATALOG, isPlayable } from "@/lib/lms/catalog";
 import { loadContext, recordView } from "@/lib/views";
 import { NotAvailable } from "@/components/NotAvailable";
 import { RecordHeader } from "@/components/RecordHeader";
@@ -84,6 +86,13 @@ export default async function PathwaysPage(props: PageProps<"/pathways">) {
                     <strong>Recommended because</strong> {because(r, ctx.today)}
                   </p>
                   <p className="mt-1 text-[0.9rem] text-ink-muted">Delivered by: {r.rule.deliveredBy}.</p>
+                  {CATALOG.filter((c) => isPlayable(c) && c.creditCategory === r.rule.creditCategory).map((c) => (
+                    <p key={c.id} className="mt-2">
+                      <Link className="inline-flex min-h-11 items-center font-semibold" href={`/catalog/${c.id}`}>
+                        Take {c.title} online ({c.hours} {c.hours === 1 ? "hour" : "hours"})
+                      </Link>
+                    </p>
+                  ))}
                 </li>
               );
             })}
