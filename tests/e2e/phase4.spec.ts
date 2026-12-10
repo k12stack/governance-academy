@@ -1,11 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { viewAs } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 
-async function viewAs(page: Page, persona: string) {
-  await page.goto("/");
-  await page.getByLabel("View as").selectOption(persona);
-  await page.getByRole("button", { name: "View" }).click();
-}
 
 async function noBlockingViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
@@ -17,21 +13,21 @@ test("a designer builds a course and the director approves and publishes it", as
   await viewAs(page, "designer");
   await page.goto("/author");
   await noBlockingViolations(page);
-  await page.getByLabel("Course title").fill("Certified Cybersecurity for Trustees");
+  await page.getByLabel("Course title", { exact: true }).fill("Certified Cybersecurity for Trustees");
   await page.getByRole("button", { name: "Create the draft" }).click();
 
-  await page.getByLabel("Objective").fill("Name the certified-provider rule and where to check a provider");
-  await page.getByLabel("Competency").selectOption("ethics");
+  await page.getByLabel("Objective", { exact: true }).fill("Name the certified-provider rule and where to check a provider");
+  await page.getByLabel("Competency", { exact: true }).selectOption("ethics");
   await page.getByRole("button", { name: "Add objective" }).click();
 
   for (const [prompt, right] of [
     ["Who certifies cybersecurity training providers under the new rule?", "The state"],
     ["Where does the course credit go when you finish?", "Your learning record"],
   ]) {
-    await page.getByLabel("Question").fill(prompt);
-    await page.getByLabel("Answer 1").fill(right);
-    await page.getByLabel("Answer 2").fill("Each trustee");
-    await page.getByLabel("Answer 3").fill("Nobody");
+    await page.getByLabel("Question", { exact: true }).fill(prompt);
+    await page.getByLabel("Answer 1", { exact: true }).fill(right);
+    await page.getByLabel("Answer 2", { exact: true }).fill("Each trustee");
+    await page.getByLabel("Answer 3", { exact: true }).fill("Nobody");
     await page.getByRole("button", { name: "Add question" }).click();
   }
   await noBlockingViolations(page);
@@ -56,8 +52,8 @@ test("one rule edit changes every trustee's status", async ({ page }) => {
   const before = await page.getByTestId("targets").textContent();
 
   await page.goto("/rules");
-  await page.getByLabel("Rule").selectOption("CYBER");
-  await page.getByLabel("Minimum hours").fill("2");
+  await page.getByLabel("Rule", { exact: true }).selectOption("CYBER");
+  await page.getByLabel("Minimum hours", { exact: true }).fill("2");
   await page.getByRole("button", { name: "Save rule change" }).click();
   await expect(page.getByTestId("rule-edit-status")).toContainText("now needs 2 hours");
 

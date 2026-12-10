@@ -1,10 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function viewAs(page: Page, persona: string) {
-  await page.goto("/");
-  await page.getByLabel("View as").selectOption(persona);
-  await page.getByRole("button", { name: "View" }).click();
-}
+import { expect, test } from "@playwright/test";
+import { viewAs } from "./helpers";
 
 test("the record shows status with the official-record notice", async ({ page }) => {
   await viewAs(page, "experienced-trustee");

@@ -1,15 +1,10 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function viewAs(page: Page, persona: string) {
-  await page.goto("/");
-  await page.getByLabel("View as").selectOption(persona);
-  await page.getByRole("button", { name: "View" }).click();
-}
+import { expect, test } from "@playwright/test";
+import { viewAs } from "./helpers";
 
 test("a new trustee finishes the AI course and the requirement turns complete", async ({ page }) => {
   await viewAs(page, "new-trustee");
   await page.goto("/record");
-  await expect(page.getByTestId("req-AI")).not.toContainText("Complete");
+  await expect(page.getByTestId("req-AI").getByRole("link", { name: "In progress. See the rule." })).toBeVisible();
 
   await page.goto("/catalog/c-ai");
   await page.getByRole("button", { name: "Enroll and start" }).click();
@@ -52,7 +47,7 @@ test("a new trustee finishes the AI course and the requirement turns complete", 
   await expect(page.getByTestId("verify-result")).toContainText("Valid");
 
   await page.goto("/record");
-  await expect(page.getByTestId("req-AI")).toContainText("Complete");
+  await expect(page.getByTestId("req-AI").getByRole("link", { name: "Complete. See the rule." })).toBeVisible();
 });
 
 test("the board president checks in to a live session with the facilitator's code", async ({ page }) => {
