@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Governance Academy (demo)
 
-## Getting Started
+Candidate demonstration by Thomas Lawing, built on K12stack. Not a TASB product or service. All people, districts, courses and records are fictional.
 
-First, run the development server:
+Proposed: if the author joins TASB, this would be built and owned by TASB.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No database is needed: without Supabase settings the app serves the synthetic dataset from memory. To use Supabase, apply `supabase/migrations/0001_init.sql`, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, then run `npm run seed`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run check        # typecheck, lint, unit tests
+npm run build
+npm run test:e2e     # banner, noindex, axe (light and dark), 380px, persona switch
+```
 
-## Learn More
+Locally with an installed Chrome instead of Playwright's browser: `PW_CHANNEL=chrome npm run test:e2e`.
 
-To learn more about Next.js, take a look at the following resources:
+## Layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Path | What |
+| --- | --- |
+| `docs/` | Operating model, PRD, architecture |
+| `src/lib/seed/rules.ts` | Training requirements as dated, sourced data |
+| `src/lib/seed/generate.ts` | Deterministic synthetic dataset |
+| `src/lib/data/` | The only module that reads data (server-only) |
+| `src/lib/personas.ts` | The seven demo personas |
+| `supabase/migrations/` | Schema; RLS on every table, no anon policies |
+| `tests/` | Unit (Vitest) and end-to-end (Playwright with axe) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project logs: `STATUS.md`, `DECISIONS.md`, `ASSUMPTIONS.md`, `SOURCES.md`, `QUESTIONS-FOR-TASB.md`.
