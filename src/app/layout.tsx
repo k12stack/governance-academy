@@ -23,7 +23,10 @@ export const viewport: Viewport = {
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About this demo" },
+  { href: "/record", label: "Record" },
+  { href: "/board", label: "Board" },
+  { href: "/rules", label: "Rules" },
+  { href: "/about", label: "About" },
 ];
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,7 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-[0.85rem] text-ink-muted">(demo)</span>
             </Link>
             <nav aria-label="Main" className="order-3 w-full sm:order-none sm:w-auto">
-              <ul className="flex gap-4">
+              <ul className="flex flex-wrap gap-x-4">
                 {NAV.map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} className="inline-flex min-h-11 items-center">

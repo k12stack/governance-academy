@@ -84,7 +84,7 @@ const COMPLETE_DISTRICT = "d02";
 
 const OFFICES: BoardOffice[] = ["president", "vice_president", "secretary", "member", "member", "member", "member"];
 
-function sourceFor(category: string): { source: SourceSystem; provider: string } {
+export function sourceFor(category: string): { source: SourceSystem; provider: string } {
   switch (category) {
     case "local_orientation":
       return { source: "district", provider: "p-district" };
@@ -104,7 +104,7 @@ function sourceFor(category: string): { source: SourceSystem; provider: string }
   }
 }
 
-const TITLES: Record<string, string> = {
+export const TITLES: Record<string, string> = {
   oma: "Open Meetings in Practice",
   pia: "Public Information Essentials",
   local_orientation: "Local District Orientation",

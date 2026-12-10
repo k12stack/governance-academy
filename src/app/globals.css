@@ -111,3 +111,20 @@ a.no-underline {
     animation: none !important;
   }
 }
+
+/* Print views (learning record, announcement). The demonstration banner stays on paper (rule R1). */
+@media print {
+  .no-print,
+  header nav,
+  footer,
+  .skip-link {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  a {
+    color: #000;
+  }
+}

@@ -16,3 +16,6 @@
 | 2026-12-10 | Demo runs without Supabase; data module serves the synthetic dataset from memory. **Go-live requires an active database.** | Owner's direction; Supabase free plan at its two-project limit |
 | 2026-12-10 | System font stacks (serif headings, humanist sans body) instead of web fonts | No build-time font download; fast and reliable |
 | 2026-12-10 | All 12 district names searched; no Texas district uses any of them | Rule R2 |
+| 2026-12-10 | Requirement rules are versioned rows; the version in effect on a date applies, and rules that existed before their current text are treated as continuing | Rule changes become data, not code (cybersecurity change Sept 1, 2026) |
+| 2026-12-10 | Outside credit entered by the recordkeeper is kept in a browser cookie for a day | No database in the demo (owner's direction) |
+| 2026-12-10 | Persona scope (own record, own board, region, all boards) is enforced on the server for pages and export | Role matrix in docs/02-architecture.md |

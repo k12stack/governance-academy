@@ -68,9 +68,27 @@ export default async function Home() {
           In this build
         </h2>
         <p className="max-w-3xl">
-          This is the foundation release: personas, synthetic data and the requirement rules. The trustee record,
-          the learning platform and the director&apos;s view are added in the next releases.
+          This release adds the trustee record: requirement status worked out from versioned rules, the learning record
+          with print and export, pathways with the reason for each suggestion, the board view, outside-credit entry for
+          the recordkeeper and the pre-election announcement. The learning platform and the director&apos;s view come next.
         </p>
+        <ul className="flex flex-wrap gap-x-4">
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/record">
+              Record
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/board">
+              Board
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/rules">
+              Rules
+            </Link>
+          </li>
+        </ul>
       </section>
     </div>
   );
