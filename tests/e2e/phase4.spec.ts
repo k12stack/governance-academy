@@ -22,7 +22,7 @@ test("a designer builds a course and the director approves and publishes it", as
   await page.getByLabel("Objective", { exact: true }).fill("Name the certified-provider rule and where to check a provider");
   await page.locator("select[name=competency]").selectOption("ethics");
   await page.getByRole("button", { name: "Add objective" }).click();
-  await expect(page.getByText("Name the certified-provider rule and where to check a provider (")).toBeVisible();
+  await expect(page.getByText("Name the certified-provider rule and where to check a provider (").first()).toBeVisible();
 
   for (const [prompt, right] of [
     ["Who certifies cybersecurity training providers under the new rule?", "The state"],
@@ -34,7 +34,7 @@ test("a designer builds a course and the director approves and publishes it", as
     await page.getByLabel("Answer 3", { exact: true }).fill("Nobody");
     await page.getByRole("button", { name: "Add question" }).click();
     // Wait for the server action to finish and the form to reset before filling it again.
-    await expect(page.getByText(`${prompt} Answer: ${right}`)).toBeVisible();
+    await expect(page.getByText(`${prompt} Answer: ${right}`).first()).toBeVisible();
     await expect(page.getByLabel("Question", { exact: true })).toHaveValue("");
   }
   await noBlockingViolations(page);
