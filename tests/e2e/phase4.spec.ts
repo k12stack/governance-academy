@@ -17,10 +17,12 @@ test("a designer builds a course and the director approves and publishes it", as
   await noBlockingViolations(page);
   await page.getByLabel("Course title", { exact: true }).fill("Certified Cybersecurity for Trustees");
   await page.getByRole("button", { name: "Create the draft" }).click();
+  await expect(page.getByTestId("draft-summary")).toContainText("Version 1");
 
   await page.getByLabel("Objective", { exact: true }).fill("Name the certified-provider rule and where to check a provider");
   await page.locator("select[name=competency]").selectOption("ethics");
   await page.getByRole("button", { name: "Add objective" }).click();
+  await expect(page.getByText("Name the certified-provider rule and where to check a provider (")).toBeVisible();
 
   for (const [prompt, right] of [
     ["Who certifies cybersecurity training providers under the new rule?", "The state"],
@@ -31,6 +33,9 @@ test("a designer builds a course and the director approves and publishes it", as
     await page.getByLabel("Answer 2", { exact: true }).fill("Each trustee");
     await page.getByLabel("Answer 3", { exact: true }).fill("Nobody");
     await page.getByRole("button", { name: "Add question" }).click();
+    // Wait for the server action to finish and the form to reset before filling it again.
+    await expect(page.getByText(`${prompt} Answer: ${right}`)).toBeVisible();
+    await expect(page.getByLabel("Question", { exact: true })).toHaveValue("");
   }
   await noBlockingViolations(page);
   await page.getByRole("button", { name: "Submit for approval" }).click();
@@ -40,6 +45,7 @@ test("a designer builds a course and the director approves and publishes it", as
   await page.goto("/author");
   await page.getByRole("button", { name: "Approve version 1" }).click();
   await expect(page.getByTestId("author-done")).toContainText("Approved");
+  await expect(page.getByRole("button", { name: "Publish version 1" })).toBeVisible();
   await page.getByRole("button", { name: "Publish version 1" }).click();
   await expect(page.getByTestId("trail")).toContainText("Approved by the BDS director");
   await expect(page.getByTestId("trail")).toContainText("Published to the catalog by the BDS director");
