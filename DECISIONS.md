@@ -13,6 +13,6 @@
 | 2026-12-10 | District view produces the pre-election announcement, minutes wording and website-posting reminder | Rule (k) (S16) |
 | 2026-12-10 | No access gate; the site is public but excluded from search (meta, header, robots.txt) | Owner's direction |
 | 2026-12-10 | Next.js 16.5 with Cache Components off | Every page reads the persona cookie; keeps the switcher simple for later phases |
-| 2026-12-10 | Data module falls back to an in-memory copy of the synthetic dataset when Supabase is not configured | Supabase free plan is at its two-project limit; previews still work |
+| 2026-12-10 | Demo runs without Supabase; data module serves the synthetic dataset from memory. **Go-live requires an active database.** | Owner's direction; Supabase free plan at its two-project limit |
 | 2026-12-10 | System font stacks (serif headings, humanist sans body) instead of web fonts | No build-time font download; fast and reliable |
 | 2026-12-10 | All 12 district names searched; no Texas district uses any of them | Rule R2 |

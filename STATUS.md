@@ -12,3 +12,7 @@ Blocked:
 - Vercel deploy waits on the GitHub repo.
 
 Not yet run: Lighthouse (will run against the first preview deploy).
+
+## Go-live reminder
+
+**Go-live requires an active database.** The demo runs on in-memory synthetic data. Before anything goes live with real users or real records: create a Supabase project (or the TASB-approved Postgres host), apply `supabase/migrations/0001_init.sql`, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, and run `npm run seed`. The in-memory mode resets on every deploy and cannot store new records.
