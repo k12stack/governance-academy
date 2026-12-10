@@ -4,7 +4,8 @@ import { currentPersona } from "./persona-server";
 import { scopeFor, type Scope } from "./access";
 import { asLearningRecord, readAddedCredit, type AddedRecord } from "./added-credit";
 import { demoToday } from "./engine/dates";
-import { RULES } from "./seed/rules";
+import { RULES, type RequirementRule } from "./seed/rules";
+import { readRuleEdit, rulesWithEdit, type RuleEdit } from "./rule-edit";
 import { evaluateTrustee, type TrusteeEvaluation } from "./engine/dataset";
 import type { DemoDataset, District, LearningRecord, Provider, Trustee } from "./types";
 import type { Persona } from "./personas";
@@ -20,12 +21,31 @@ export type Context = {
   /** Records added in this browser: recordkeeper credit plus LMS completions and attendance. */
   addedRecords: LearningRecord[];
   lms: LmsState;
+  /** The rule table, with any live rule edit made in this browser. */
+  rules: RequirementRule[];
+  ruleEdit: RuleEdit | null;
 };
 
 export async function loadContext(): Promise<Context> {
-  const [persona, ds, added, lms] = await Promise.all([currentPersona(), loadDataset(), readAddedCredit(), readLms()]);
+  const [persona, ds, added, lms, ruleEdit] = await Promise.all([
+    currentPersona(),
+    loadDataset(),
+    readAddedCredit(),
+    readLms(),
+    readRuleEdit(),
+  ]);
   const addedRecords = [...added.map(asLearningRecord), ...lmsRecords(lms, [...COHORT.sessions])];
-  return { persona, ds, scope: scopeFor(persona, ds), today: demoToday(), added, addedRecords, lms };
+  return {
+    persona,
+    ds,
+    scope: scopeFor(persona, ds),
+    today: demoToday(),
+    added,
+    addedRecords,
+    lms,
+    rules: rulesWithEdit(ruleEdit),
+    ruleEdit,
+  };
 }
 
 export type RecordRow = LearningRecord & { providerName: string; providerNumber: string | null; day: number };
@@ -63,7 +83,7 @@ export function recordView(ctx: Context, trusteeId?: string | null): RecordView 
   return {
     trustee,
     district,
-    evaluation: evaluateTrustee(ctx.ds, trustee, ctx.today, ctx.addedRecords),
+    evaluation: evaluateTrustee(ctx.ds, trustee, ctx.today, ctx.addedRecords, ctx.rules),
     records,
     isSelf: id === ctx.scope.selfTrusteeId,
   };
@@ -80,7 +100,7 @@ export function boardView(ctx: Context, districtId?: string | null): BoardView |
   if (!district) return null;
   const rows = ctx.ds.trustees
     .filter((t) => t.districtId === district.id)
-    .map((t) => evaluateTrustee(ctx.ds, t, ctx.today, ctx.addedRecords));
+    .map((t) => evaluateTrustee(ctx.ds, t, ctx.today, ctx.addedRecords, ctx.rules));
   return { district, rows };
 }
 

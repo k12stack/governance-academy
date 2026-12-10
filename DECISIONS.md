@@ -19,3 +19,12 @@
 | 2026-12-10 | Requirement rules are versioned rows; the version in effect on a date applies, and rules that existed before their current text are treated as continuing | Rule changes become data, not code (cybersecurity change Sept 1, 2026) |
 | 2026-12-10 | Outside credit entered by the recordkeeper is kept in a browser cookie for a day | No database in the demo (owner's direction) |
 | 2026-12-10 | Persona scope (own record, own board, region, all boards) is enforced on the server for pages and export | Role matrix in docs/02-architecture.md |
+| 2026-12-10 | Course progress, completions, attendance and evaluations are kept in a browser cookie for a day | No database in the demo (owner's direction); a production build writes them to the ledger tables |
+| 2026-12-10 | Six playable courses; the other 34 catalog items are cards | Brief section 7 |
+| 2026-12-10 | Video lessons use one 20-second placeholder clip with WebVTT captions built from each lesson's transcript, and the transcript shown under the player | Rule R8; real lessons would be recorded by BDS |
+| 2026-12-10 | Check-in codes open on the session day only and are shown to the consultant and the director | Screen H; codes are synthetic |
+| 2026-12-10 | The live rule edit changes the minimum hours of a rule's current version for this browser only, shown on the rules page | Section 10 point 3; production writes a new versioned rule row with a start date and source |
+| 2026-12-10 | Authoring keeps one course draft per browser, with up to four objectives, three lessons and three check questions; the published course is shown in the catalog and as a preview, not as a playable course | Keeps the cookie small; the playable loop is already proven in phase 3 |
+| 2026-12-10 | The director's view shows the division budget as a percent of plan only, with no dollar amounts | Section 10 forbids dollar figures anywhere |
+| 2026-12-10 | Requirement status on the director's view is computed from the same engine and rules as the trustee record; participation, course funnel, seeded evaluations, budget and capacity are synthetic and labelled | Brief section 7 |
+| 2026-12-10 | Consultant capacity shows days assigned against days available; no individual scores or rankings | Section 3 |

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { RULES } from "@/lib/seed/rules";
+import { loadContext } from "@/lib/views";
+import { EDITABLE_CODES } from "@/lib/rule-edit";
+import { inSentence } from "@/lib/personas";
+import { resetRuleEdit, saveRuleEdit } from "./actions";
 import { RecordNotice } from "@/components/Status";
 import { dayFromIso, formatDay } from "@/lib/engine/dates";
 import { DUE_SOON_DAYS, STATUS_LABEL } from "@/lib/engine/evaluate";
@@ -37,8 +41,14 @@ const STATUS_HELP: Array<[keyof typeof STATUS_LABEL, string]> = [
   ["deficient", "A due date passed without the required hours. Late credit still counts once it's earned."],
 ];
 
-export default function RulesPage() {
+export default async function RulesPage(props: PageProps<"/rules">) {
+  const sp = await props.searchParams;
+  const ctx = await loadContext();
+  const rules = ctx.rules;
+  const edit = ctx.ruleEdit;
+  const canEdit = ctx.persona.id === "designer" || ctx.persona.id === "director";
   const codes = [...new Set(RULES.map((r) => r.code))];
+  const titleOf = (code: string) => RULES.find((r) => r.code === code)?.title ?? code;
   return (
     <div className="space-y-8">
       <header className="space-y-2">
@@ -64,13 +74,77 @@ export default function RulesPage() {
         </dl>
       </section>
 
+      <section id="edit" aria-labelledby="edit-heading" className="scroll-mt-4 space-y-3 rounded-lg border border-rule bg-surface p-4">
+        <h2 id="edit-heading" className="text-[1.5rem] font-semibold">
+          Change a rule
+        </h2>
+        {edit ? (
+          <p role="status" data-testid="rule-edit-status">
+            {titleOf(edit.code)} now needs {edit.minHours} {edit.minHours === 1 ? "hour" : "hours"}, changed by the {inSentence(edit.by)} in
+            this browser. Every record and board grid uses the new value.
+          </p>
+        ) : sp.edit === "reset" ? (
+          <p role="status">The rules are back to the published values.</p>
+        ) : (
+          <p>When the Legislature or the State Board of Education changes a requirement, BDS edits one row and every status follows.</p>
+        )}
+        {sp.edit === "invalid" ? (
+          <p role="alert" className="rounded-md border-l-4 border-bad p-3">
+            Pick a rule and enter hours between 0.5 and 20.
+          </p>
+        ) : null}
+        {canEdit ? (
+          <div className="flex flex-wrap items-end gap-4">
+            <form action={saveRuleEdit} className="flex flex-wrap items-end gap-3">
+              <label className="flex flex-col gap-1">
+                Rule
+                <select name="code" defaultValue={edit?.code ?? "CYBER"} className="min-h-11 rounded-md border border-rule bg-bg px-2">
+                  {EDITABLE_CODES.map((c) => (
+                    <option key={c} value={c}>
+                      {titleOf(c)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1">
+                Minimum hours
+                <input
+                  name="minHours"
+                  type="number"
+                  min="0.5"
+                  max="20"
+                  step="0.5"
+                  defaultValue={edit?.minHours ?? 2}
+                  required
+                  className="min-h-11 w-28 rounded-md border border-rule bg-bg px-2"
+                />
+              </label>
+              <button type="submit" className="min-h-11 rounded-md bg-accent px-4 font-semibold text-accent-ink">
+                Save rule change
+              </button>
+            </form>
+            {edit ? (
+              <form action={resetRuleEdit}>
+                <button type="submit" className="min-h-11 rounded-md border border-rule px-4">
+                  Undo the change
+                </button>
+              </form>
+            ) : null}
+          </div>
+        ) : (
+          <p className="text-[0.95rem] text-ink-muted">
+            Switch to the instructional designer or the BDS director to try a rule change. It stays in this browser only.
+          </p>
+        )}
+      </section>
+
       <section aria-labelledby="table" className="space-y-3">
         <h2 id="table" className="text-[1.5rem] font-semibold">
           The rules
         </h2>
         <ul className="space-y-3">
           {codes.map((code) => {
-            const versions = RULES.filter((r) => r.code === code).sort((a, b) => b.version - a.version);
+            const versions = rules.filter((r) => r.code === code).sort((a, b) => b.version - a.version);
             const current = versions[0];
             return (
               <li key={code} id={`rule-${code}`} className="scroll-mt-4 rounded-lg border border-rule bg-surface p-4">
@@ -81,7 +155,10 @@ export default function RulesPage() {
                   <dt className="text-ink-muted">When</dt>
                   <dd>{when(current)}</dd>
                   <dt className="text-ink-muted">Hours</dt>
-                  <dd>{current.minHours}</dd>
+                  <dd>
+                    {current.minHours}
+                    {edit?.code === code ? " (changed in this browser for the demo)" : null}
+                  </dd>
                   <dt className="text-ink-muted">Delivered by</dt>
                   <dd>{current.deliveredBy}</dd>
                   {current.notes ? (

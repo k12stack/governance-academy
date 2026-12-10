@@ -4,16 +4,11 @@ import { notFound, redirect } from "next/navigation";
 import { CATEGORY_TITLE, loadContext } from "@/lib/views";
 import { courseById } from "@/lib/lms/catalog";
 import { submitEvaluation } from "@/app/learn/actions";
+import { EVAL_QUESTIONS } from "@/lib/lms/evaluation";
 
 export const metadata: Metadata = { title: "Course complete" };
 
-export const EVAL_QUESTIONS = [
-  "The course was relevant to my work on the board.",
-  "The lessons were clear.",
-  "I can use what I learned at my next meeting.",
-  "The course was easy to use, including on a phone.",
-  "I would recommend this course to another trustee.",
-];
+
 
 export default async function CompletePage(props: PageProps<"/learn/[courseId]/complete">) {
   const { courseId } = await props.params;

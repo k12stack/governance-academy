@@ -28,6 +28,9 @@ const NAV = [
   { href: "/catalog", label: "Catalog" },
   { href: "/programs/boi", label: "Programs" },
   { href: "/rules", label: "Rules" },
+  { href: "/author", label: "Authoring" },
+  { href: "/director", label: "Director" },
+  { href: "/connects", label: "How it connects" },
   { href: "/about", label: "About" },
 ];
 

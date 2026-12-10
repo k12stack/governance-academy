@@ -44,3 +44,14 @@ describe("learning platform", () => {
     expect(seededAttendance("boi-live-3")).toEqual([]);
   });
 });
+
+describe("live rule edit", async () => {
+  const { rulesWithEdit } = await import("@/lib/rule-edit");
+  it("changes the current version only and every trustee is evaluated against it", () => {
+    const edited = rulesWithEdit({ code: "CYBER", minHours: 2, by: "BDS director" });
+    expect(edited.filter((r) => r.code === "CYBER").map((r) => r.minHours)).toEqual([1, 2]);
+    const deficient = (rules: typeof edited) =>
+      ds.trustees.filter((t) => evaluateTrustee(ds, t, today, [], rules).results.some((r) => r.code === "CYBER" && r.status === "deficient")).length;
+    expect(deficient(edited)).toBeGreaterThan(deficient(rulesWithEdit(null)));
+  });
+});

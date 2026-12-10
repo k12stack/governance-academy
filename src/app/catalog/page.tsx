@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CATEGORY_TITLE, loadContext } from "@/lib/views";
 import { AUDIENCE_LABEL, CATALOG, FORMAT_LABEL, isPlayable, PROGRAM_LABEL, type Audience, type Program } from "@/lib/lms/catalog";
 import { progressKey } from "@/lib/lms/state";
+import { readDraft } from "@/lib/authoring/draft";
 
 export const metadata: Metadata = { title: "Catalog" };
 
@@ -17,6 +18,7 @@ export default async function CatalogPage(props: PageProps<"/catalog">) {
   const items = CATALOG.filter(
     (c) => (!program || c.program === program) && (!audience || c.audience === audience || c.audience === "all") && (!playableOnly || isPlayable(c)),
   );
+  const authored = await readDraft();
   const me = ctx.scope.selfTrusteeId;
   const done = new Set(ctx.lms.completions.filter((c) => c.trusteeId === me).map((c) => c.courseId));
 
@@ -34,6 +36,13 @@ export default async function CatalogPage(props: PageProps<"/catalog">) {
           </p>
         ) : null}
       </header>
+
+      {authored && authored.publishedVersion > 0 ? (
+        <p className="rounded-md border-l-4 border-accent bg-surface p-3" data-testid="authored-in-catalog">
+          New in this browser: <Link href="/author/preview">{authored.title}</Link>, version {authored.publishedVersion}, published from
+          the authoring screen.
+        </p>
+      ) : null}
 
       <form method="get" className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col text-[0.9rem]">

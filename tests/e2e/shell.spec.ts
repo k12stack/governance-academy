@@ -16,6 +16,10 @@ export const ROUTES = [
   "/catalog/c-ai",
   "/programs/boi",
   "/verify",
+  "/author",
+  "/author/preview",
+  "/director",
+  "/connects",
 ];
 
 for (const route of ROUTES) {
