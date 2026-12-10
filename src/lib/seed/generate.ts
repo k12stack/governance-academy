@@ -160,7 +160,15 @@ export function generateDataset(seed = 20261210): DemoDataset {
       const forcedExperienced = SCENARIOS[id] !== undefined && SCENARIOS[id] !== "new";
       // Seat 6 is always first-year; about 20% first-year overall.
       const firstYear = !forcedExperienced && (seat === 6 || roll < 0.12);
-      const startOffsetDays = id === "t-d01-6" ? -60 : firstYear ? -Math.floor(30 + rand() * 250) : -Math.floor(400 + rand() * 2200);
+      // Due-soon trustees reach their anniversary about 20 days from the demo date.
+      const startOffsetDays =
+        id === "t-d01-6"
+          ? -60
+          : firstYear
+            ? -Math.floor(30 + rand() * 250)
+            : SCENARIOS[id] === "due_soon"
+              ? -(345 + 365 * (1 + Math.floor(rand() * 5)))
+              : -Math.floor(400 + rand() * 2200);
       trustees.push({
         id,
         districtId: d.id,
@@ -199,7 +207,8 @@ export function generateDataset(seed = 20261210): DemoDataset {
 
       // Experienced trustees: last completions placed relative to today.
       const recent = (maxAgo: number) => -Math.floor(20 + rand() * maxAgo);
-      const annualOffset = scenario === "due_soon" ? -Math.floor(340 + rand() * 15) : recent(250);
+      // Due-soon trustees did their annual team session last year, before the current year began.
+      const annualOffset = scenario === "due_soon" ? -Math.floor(355 + rand() * 10) : recent(250);
       add(id, "team_building", 3, annualOffset);
       add(id, "additional_ce", 5 + Math.round(rand() * 4), recent(250));
       add(id, "parental_rights", 3, recent(150));

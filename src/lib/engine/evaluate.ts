@@ -64,11 +64,18 @@ function versionsOf(rules: RequirementRule[], code: string) {
   return rules.filter((r) => r.code === code).sort((a, b) => a.version - b.version);
 }
 
-/** The version of a requirement in effect on a day, if any. */
+/**
+ * The version of a requirement in effect on a day, if any. Before the first version's date, a
+ * continuing requirement is read with its first version; a new requirement has none.
+ */
 export function versionOn(rules: RequirementRule[], code: string, day: number): RequirementRule | undefined {
-  return versionsOf(rules, code).find(
+  const versions = versionsOf(rules, code);
+  const found = versions.find(
     (r) => dayFromIso(r.effectiveFrom) <= day && (r.effectiveTo === null || day <= dayFromIso(r.effectiveTo)),
   );
+  if (found) return found;
+  const first = versions[0];
+  return first && !first.newRequirement && day < dayFromIso(first.effectiveFrom) ? first : undefined;
 }
 
 function firstEffective(rules: RequirementRule[], code: string): number {
@@ -169,7 +176,7 @@ export function evaluateRequirement(
     return { code, rule: latest, ...notYet(latest, applies.from, "Begins after the first year in office.") };
   }
   const effective = firstEffective(rules, code);
-  if (effective > asOf) {
+  if (any[0].newRequirement && effective > asOf) {
     return { code, rule: any[0], ...notYet(any[0], effective, "New requirement.") };
   }
 
@@ -179,7 +186,7 @@ export function evaluateRequirement(
     case "first_year": {
       const due = latest.windowKind === "first_year" ? addYears(s, 1) : s + (latest.windowDays ?? 0);
       const rule = versionOn(rules, code, due) ?? versionOn(rules, code, asOf) ?? latest;
-      if (dayFromIso(rule.effectiveFrom) > due) return null;
+      if (rule.newRequirement && dayFromIso(rule.effectiveFrom) > due) return null;
       return { code, rule, ...windowed(rule, records, s, due, asOf) };
     }
 
@@ -192,7 +199,7 @@ export function evaluateRequirement(
       const earned = sum(current);
       const base = { hoursEarned: earned, hoursRequired: rule.minHours, windowStart: a, dueDay: b, recordIds: current.map((r) => r.id) };
 
-      // The year that just closed counts as missed only if the rule was in effect for all of it.
+      // The year that just closed counts as missed only if the requirement applied for all of it.
       const p = addYears(a, -1);
       const prevRule = p >= s ? versionOn(rules, code, p) : undefined;
       const prevMissed = prevRule !== undefined && sum(inWindow(records, rule.creditCategory, p, a)) < prevRule.minHours;

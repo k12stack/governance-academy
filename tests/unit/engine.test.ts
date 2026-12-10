@@ -83,7 +83,7 @@ describe("annual requirements measured from the anniversary", () => {
   it("is deficient when last year was missed and not made up", () => {
     expect(one("TEAM_BUILDING", t, [], "2027-06-01")?.status).toBe("deficient");
   });
-  it("does not count a year that began before the rule took effect as missed", () => {
+  it("does not count a year that began before a new rule took effect as missed", () => {
     // AI took effect 2026-09-01; this trustee's year began 2026-03-15.
     expect(one("AI", t, [], "2026-12-10")?.status).toBe("in_progress");
   });
@@ -171,5 +171,29 @@ describe("whole-trustee evaluation", () => {
     const t = trustee("2026-09-01");
     const results = evaluate(t, [], RULES, D("2026-09-05"));
     expect(annualStanding(results, t, D("2026-09-05"))).toBe("first_year");
+  });
+});
+
+describe("demo dataset scenarios", async () => {
+  const { generateDataset } = await import("@/lib/seed/generate");
+  const { evaluateTrustee } = await import("@/lib/engine/dataset");
+  const ds = generateDataset();
+  const today = D("2026-12-10");
+  const byId = (id: string) => evaluateTrustee(ds, ds.trustees.find((t) => t.id === id)!, today);
+
+  it("shows the two deficient-one personas behind on cybersecurity only", () => {
+    for (const id of ["t-d01-1", "t-d03-4"]) {
+      const deficient = byId(id).results.filter((r) => r.status === "deficient").map((r) => r.code);
+      expect(deficient).toEqual(["CYBER"]);
+    }
+  });
+  it("shows the due-soon trustees with team building due soon", () => {
+    for (const id of ["t-d05-2", "t-d07-5", "t-d09-3", "t-d11-7"]) {
+      expect(byId(id).results.find((r) => r.code === "TEAM_BUILDING")?.status).toBe("due_soon");
+    }
+  });
+  it("has no deficient trustee on the fully complete board", () => {
+    const board = ds.trustees.filter((t) => t.districtId === "d02");
+    expect(board.every((t) => evaluateTrustee(ds, t, today).standing !== "deficient")).toBe(true);
   });
 });
