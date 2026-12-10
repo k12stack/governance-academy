@@ -10,6 +10,8 @@ async function noBlockingViolations(page: Page) {
 }
 
 test("a designer builds a course and the director approves and publishes it", async ({ page }) => {
+  // About a dozen server actions plus two accessibility scans: longer than the default 30 seconds on a CI runner.
+  test.setTimeout(120_000);
   await viewAs(page, "designer");
   await page.goto("/author");
   await noBlockingViolations(page);
