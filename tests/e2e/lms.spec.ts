@@ -23,7 +23,7 @@ test("a new trustee finishes the AI course and the requirement turns complete", 
   await page.getByLabel("Nothing further").check();
   await page.getByLabel("How many staff will use it").check();
   await page.getByRole("button", { name: "Submit answers" }).click();
-  await expect(page.getByRole("alert")).toContainText("You got 0 of 4");
+  await expect(page.locator("main").getByRole("alert")).toContainText("You got 0 of 4");
 
   await page.getByLabel("Setting direction and asking how well it works").check();
   await page.getByLabel("Where student information is stored and who can see it").check();
@@ -36,7 +36,7 @@ test("a new trustee finishes the AI course and the requirement turns complete", 
   // Evaluation feeds the director's view.
   for (let i = 0; i < 5; i++) await page.locator(`input[name=r${i}][value="5"]`).check();
   await page.getByRole("button", { name: "Send evaluation" }).click();
-  await expect(page.getByRole("status")).toContainText("Thank you");
+  await expect(page.locator("main").getByRole("status")).toContainText("Thank you");
 
   await page.getByRole("link", { name: "View your certificate" }).click();
   await expect(page.getByTestId("certificate")).toContainText("AI and the Board");
@@ -60,11 +60,11 @@ test("the board president checks in to a live session with the facilitator's cod
   const session = page.getByTestId("session-boi-live-2");
   await session.getByLabel("Check-in code from the facilitator").fill("WRONG-1");
   await session.getByRole("button", { name: "Check in" }).click();
-  await expect(page.getByRole("alert")).toContainText("doesn't match");
+  await expect(page.locator("main").getByRole("alert")).toContainText("doesn't match");
 
   await page.getByTestId("session-boi-live-2").getByLabel("Check-in code from the facilitator").fill("pecan-552");
   await page.getByTestId("session-boi-live-2").getByRole("button", { name: "Check in" }).click();
-  await expect(page.getByRole("status")).toContainText("checked in");
+  await expect(page.locator("main").getByRole("status")).toContainText("checked in");
 
   await page.goto("/record/history");
   await expect(page.getByText("BOI live session 2")).toBeVisible();

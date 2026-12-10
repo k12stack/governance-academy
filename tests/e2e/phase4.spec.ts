@@ -17,7 +17,7 @@ test("a designer builds a course and the director approves and publishes it", as
   await page.getByRole("button", { name: "Create the draft" }).click();
 
   await page.getByLabel("Objective", { exact: true }).fill("Name the certified-provider rule and where to check a provider");
-  await page.getByLabel("Competency", { exact: true }).selectOption("ethics");
+  await page.locator("select[name=competency]").selectOption("ethics");
   await page.getByRole("button", { name: "Add objective" }).click();
 
   for (const [prompt, right] of [
@@ -52,7 +52,7 @@ test("one rule edit changes every trustee's status", async ({ page }) => {
   const before = await page.getByTestId("targets").textContent();
 
   await page.goto("/rules");
-  await page.getByLabel("Rule", { exact: true }).selectOption("CYBER");
+  await page.locator("select[name=code]").selectOption("CYBER");
   await page.getByLabel("Minimum hours", { exact: true }).fill("2");
   await page.getByRole("button", { name: "Save rule change" }).click();
   await expect(page.getByTestId("rule-edit-status")).toContainText("now needs 2 hours");
