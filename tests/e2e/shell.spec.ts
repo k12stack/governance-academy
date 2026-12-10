@@ -20,6 +20,7 @@ export const ROUTES = [
   "/author/preview",
   "/director",
   "/connects",
+  "/ownership",
 ];
 
 for (const route of ROUTES) {

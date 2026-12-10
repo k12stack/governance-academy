@@ -13,7 +13,7 @@ async function noBlockingViolations(page: Page) {
   expect(blocking, JSON.stringify(blocking.map((v) => [v.id, v.nodes.length]))).toEqual([]);
 }
 
-test("a designer builds a course, the director approves it and the designer publishes it", async ({ page }) => {
+test("a designer builds a course and the director approves and publishes it", async ({ page }) => {
   await viewAs(page, "designer");
   await page.goto("/author");
   await noBlockingViolations(page);
@@ -42,12 +42,9 @@ test("a designer builds a course, the director approves it and the designer publ
   await page.goto("/author");
   await page.getByRole("button", { name: "Approve version 1" }).click();
   await expect(page.getByTestId("author-done")).toContainText("Approved");
-
-  await viewAs(page, "designer");
-  await page.goto("/author");
   await page.getByRole("button", { name: "Publish version 1" }).click();
   await expect(page.getByTestId("trail")).toContainText("Approved by the BDS director");
-  await expect(page.getByTestId("trail")).toContainText("Published to the catalog");
+  await expect(page.getByTestId("trail")).toContainText("Published to the catalog by the BDS director");
 
   await page.goto("/catalog");
   await expect(page.getByTestId("authored-in-catalog")).toContainText("Certified Cybersecurity for Trustees");

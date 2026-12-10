@@ -127,7 +127,7 @@ export async function returnDraft() {
 }
 
 export async function publishDraft() {
-  const persona = await as(["designer"]);
+  const persona = await as(["director"]);
   const d = await readDraft();
   if (!d || d.status !== "approved") redirect("/author");
   d.status = "published";

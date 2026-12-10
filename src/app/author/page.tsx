@@ -44,7 +44,7 @@ const ERRORS: Record<string, string> = {
 
 const DONE: Record<string, string> = {
   submitted: "Submitted. The BDS director can approve it or send it back.",
-  approved: "Approved. The instructional designer can publish it.",
+  approved: "Approved. Publish it when it should reach trustees.",
   returned: "Sent back to the designer for changes.",
   published: "Published. It's in the catalog as a new version.",
 };
@@ -73,7 +73,8 @@ export default async function AuthorPage(props: PageProps<"/author">) {
       <header className="space-y-2">
         <h1 className="text-[2.1rem] font-semibold">Course authoring</h1>
         <p className="max-w-3xl">
-          BDS builds, approves and versions its own courses. Each objective maps to a competency in the demo framework, and every
+          BDS builds, approves and versions its own courses. The instructional designer drafts and submits; the BDS director
+          approves and publishes. Each objective maps to a competency in the demo framework, and every
           version keeps its approval trail. The draft stays in this browser.
         </p>
       </header>
@@ -299,14 +300,14 @@ export default async function AuthorPage(props: PageProps<"/author">) {
           ) : null}
 
           {d.status === "approved" ? (
-            isDesigner ? (
+            isDirector ? (
               <form action={publishDraft}>
                 <button type="submit" className={primary}>
                   Publish version {d.version}
                 </button>
               </form>
             ) : (
-              <p>Approved. The instructional designer publishes it.</p>
+              <p>Approved. The BDS director publishes it.</p>
             )
           ) : null}
 

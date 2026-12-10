@@ -6,7 +6,7 @@ import { z } from "zod";
 import { currentPersona } from "@/lib/persona-server";
 import { EDITABLE_CODES, RULE_EDIT_COOKIE } from "@/lib/rule-edit";
 
-const EDITORS = new Set(["designer", "director"]);
+const EDITORS = new Set(["director"]);
 
 const Form = z.object({
   code: z.string().refine((c) => EDITABLE_CODES.includes(c)),

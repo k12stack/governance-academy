@@ -68,9 +68,10 @@ export default async function Home() {
           In this build
         </h2>
         <p className="max-w-3xl">
-          This release adds the trustee record: requirement status worked out from versioned rules, the learning record
-          with print and export, pathways with the reason for each suggestion, the board view, outside-credit entry for
-          the recordkeeper and the pre-election announcement. The learning platform and the director&apos;s view come next.
+          Every screen in the brief is built on synthetic data: the trustee record and pathways, the board view and outside
+          credit, a learning platform whose finished courses post credit to the record, a Board Officer Institute cohort with
+          check-in, course authoring with approval, a live rule change, the director&apos;s view, how it connects, and what TASB
+          would own. The assistant is designed but switched off.
         </p>
         <ul className="flex flex-wrap gap-x-4">
           <li>
@@ -84,8 +85,18 @@ export default async function Home() {
             </Link>
           </li>
           <li>
-            <Link className="inline-flex min-h-11 items-center" href="/rules">
-              Rules
+            <Link className="inline-flex min-h-11 items-center" href="/catalog">
+              Catalog
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/director">
+              Director
+            </Link>
+          </li>
+          <li>
+            <Link className="inline-flex min-h-11 items-center" href="/ownership">
+              What TASB would own
             </Link>
           </li>
         </ul>

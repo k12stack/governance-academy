@@ -28,3 +28,4 @@
 | 2026-12-10 | The director's view shows the division budget as a percent of plan only, with no dollar amounts | Section 10 forbids dollar figures anywhere |
 | 2026-12-10 | Requirement status on the director's view is computed from the same engine and rules as the trustee record; participation, course funnel, seeded evaluations, budget and capacity are synthetic and labelled | Brief section 7 |
 | 2026-12-10 | Consultant capacity shows days assigned against days available; no individual scores or rankings | Section 3 |
+| 2026-12-10 | The instructional designer drafts and submits; the BDS director approves, publishes and edits rules | Role matrix in docs/02-architecture.md |

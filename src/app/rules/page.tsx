@@ -46,7 +46,7 @@ export default async function RulesPage(props: PageProps<"/rules">) {
   const ctx = await loadContext();
   const rules = ctx.rules;
   const edit = ctx.ruleEdit;
-  const canEdit = ctx.persona.id === "designer" || ctx.persona.id === "director";
+  const canEdit = ctx.persona.id === "director";
   const codes = [...new Set(RULES.map((r) => r.code))];
   const titleOf = (code: string) => RULES.find((r) => r.code === code)?.title ?? code;
   return (
@@ -133,7 +133,7 @@ export default async function RulesPage(props: PageProps<"/rules">) {
           </div>
         ) : (
           <p className="text-[0.95rem] text-ink-muted">
-            Switch to the instructional designer or the BDS director to try a rule change. It stays in this browser only.
+            Switch to the BDS director to try a rule change. It stays in this browser only.
           </p>
         )}
       </section>

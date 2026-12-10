@@ -31,6 +31,7 @@ const NAV = [
   { href: "/author", label: "Authoring" },
   { href: "/director", label: "Director" },
   { href: "/connects", label: "How it connects" },
+  { href: "/ownership", label: "What TASB would own" },
   { href: "/about", label: "About" },
 ];
 
